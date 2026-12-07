@@ -1,0 +1,41 @@
+R=0.1;
+L=200e-6;
+P=0.0044;
+W=3000;
+Vm=24/sqrt(3);
+Im=7;
+Ir=5;
+NI=0.02;
+NV=0;
+Tsim=20e-3;
+Parameter=[R,L,P,W,Vm,Im,Ir,NI,NV,Tsim];
+KP=1.2;
+KI=5000;
+Variable=[KP,KI];
+Wm=PMSM_FOC_WMAX_3(Parameter,1);
+PMSM_FOC_FUN_3(Parameter,Variable,1);
+NW=20;
+W_List=(0:NW-1)'/NW*Wm;
+Optimum_Variable=zeros(NW,2);
+KP_OPT=zeros(NW,1);
+KI_OPT=zeros(NW,1);
+COST=zeros(NW,1);
+for n=1:NW
+    W=W_List(n);
+    Parameter=[R,L,P,W,Vm,Im,Ir,NI,NV,Tsim];
+    Optimum_Variable(n,:)=PMSM_FOC_OPT_3(Parameter,0);
+    KP_OPT(n)=Optimum_Variable(n,1);
+    KI_OPT(n)=Optimum_Variable(n,2);
+    COST(n)=PMSM_FOC_FUN_3(Parameter,Optimum_Variable(n,:),0);
+    Progress=n/NW*100;
+    fprintf('Progress:%d%%\n',Progress);
+end
+subplot(2,2,1)
+plot(W_List,KP_OPT);
+title('KP')
+subplot(2,2,2)
+plot(W_List,KI_OPT);
+title('KI')
+subplot(2,2,3)
+plot(W_List,COST);
+title('COST')
