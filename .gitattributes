@@ -1,0 +1,4 @@
+* text=auto
+*.m text eol=lf
+*.cpp text eol=lf
+*.cu text eol=lf
