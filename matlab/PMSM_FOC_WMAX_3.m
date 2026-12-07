@@ -1,30 +1,11 @@
-% function W_MAX = PMSM_FOC_WMAX_3(Parameter,Display_Enable)
-% R=Parameter(1);
-% L=Parameter(2);
-% P=Parameter(3);
-% W=Parameter(4);
-% Vm=Parameter(5);
-% Im=Parameter(6);
-% Ir=Parameter(7);
-% NI=Parameter(8);
-% NV=Parameter(9);
-% Tsim=Parameter(10);
+function W_MAX = PMSM_FOC_WMAX_3(Parameter, Display_Enable)
+% Calculate the PMSM electrical speed limit from voltage and current limits.
+R = Parameter(1);
+L = Parameter(2);
+P = Parameter(3);
+Vm = Parameter(5);
+Im = Parameter(6);
 
-clc;
-clear;
-R=0.1;
-L=200e-6;
-P=0.0044;
-W=3000;
-Vm=24/sqrt(3);
-Im=7;
-Ir=5;
-NI=0.02;
-NV=0;
-Tsim=20e-3;
-Display_Enable=1;
-
-Vm=Vm*1;
 if Vm<R*Im
     if Display_Enable
         disp('Voltage is too low! Vm<R*Im')
@@ -66,5 +47,4 @@ else
         fprintf('W(max): %f\n',W_MAX)
     end
 end
-Vm=Vm/1;
-% end
+end

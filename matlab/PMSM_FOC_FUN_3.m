@@ -1,5 +1,5 @@
 % Cost Function Definition
- function COST = PMSM_FOC_FUN_3(Parameter,Variable,Display_Enable)
+function COST = PMSM_FOC_FUN_3(Parameter,Variable,Display_Enable)
 % %% Initialization Stage
 % % Input Parameters
 R=Parameter(1);
@@ -13,9 +13,8 @@ NI=Parameter(8);
 NV=Parameter(9);
 Tsim=Parameter(10);
 
-Display_Enable=0;
-KP=1.2;
-KI=5000;
+KP=Variable(1);
+KI=Variable(2);
 
 if Vm<R*Im
     if Display_Enable
@@ -38,9 +37,6 @@ if (R<0)||(L<0)||(P<0)||(W<0)||(Vm<0)||(Im<0)||(Im<0)||(Ir<0)||(NI<0)||(Tsim<0)
     COST=inf;
     return;
 end
-% Optimization Variables
-% KP=Variable(1);
-% KI=Variable(2);
 % Fixed parameters
 Fs = 20e3;
 Ts = 1/Fs;
